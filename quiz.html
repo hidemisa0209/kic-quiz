@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- 中身 - クイズ画面 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIC Teacher's Memory Quiz</title>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="./js/script.js" defer></script>
+    <script src="./js/quiz.js" defer></script>
+</head>
+
+<body id="quiz-page">
+    <div class="game-screen">
+        <div class="inner">
+            <!-- ヒントモーダル -->
+            <div id="hint-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <span class="modal-title">HINT.exe</span>
+                        <div class="modal-deco">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="modal-body">
+                        <p id="hint-text">ここにヒントが出ます</p>
+                        <button id="close-hint-btn" class="btn-pink">
+                            <img src="./img/quiz/q_modal_closebtn.png" alt="とじる">
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="restart-modal" class="modal hidden">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <span class="modal-title">SYSTEM</span>
+                        <div class="modal-deco">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </div>
+                    </div>
+
+                    <div class="modal-body">
+                        <p>タイトル画面に戻りますか？</p>
+                        <div class="modal-btns">
+                            <button id="restart-yes-btn" class="btn-pink">
+                                <img src="./img/quiz/q_modal_yesbtn.png" alt="はい">
+                            </button>
+
+                            <button id="restart-no-btn" class="btn-blue" data-se="cancel">
+                                <img src="./img/quiz/q_modal_nobtn.png" alt="いいえ">
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="quiz-header">
+                <div id="progress-bar" class="progress-bar"></div>
+                <img id="q-num-img" src="img/quiz/q_num_01.png" alt="1問目" class="q-badge">
+
+                <div class="top-right-btns">
+                    <button id="hint-btn" class="circle-btn">
+                        <img src="./img/quiz/q_hintbtn.png" alt="ヒント">
+                    </button>
+
+                    <button id="restart-btn" class="circle-btn">
+                        <img src="./img/quiz/q_restartbtn.png" alt="タイトルにもどる">
+                    </button>
+                </div>
+            </div>
+
+
+            <div class="quiz-maincontents">
+                <div class="quiz-stage">
+                    <div class="character-area">
+                        <img id="teacher-img" src="" alt="先生立ち絵">
+                    </div>
+                    <div class="message-box">
+                        <div id="teacher-name" class="name-tag">先生の名前</div>
+                        <p class="dialogue">
+                            <span id="typewriter-text"></span>
+                            <img id="cursor-icon" src="./img/quiz/q_cursor.png" alt="ペン" class="bounce-cursor">
+                        </p>
+                    </div>
+                </div>
+
+                <div id="choices-area" class="choices-area">
+                    <img id="choice-arrow" src="./img/quiz/q_arrow.png" alt="選択中" class="choice-arrow">
+                    <button class="choice-btn selected" data-index="1" data-se="swipe">
+                        <span class="choice-num">1</span>
+                        <span class="choice-text"></span>
+                    </button>
+                    <button class="choice-btn" data-index="2" data-se="swipe">
+                        <span class="choice-num">2</span>
+                        <span class="choice-text"></span>
+                    </button>
+                    <button class="choice-btn" data-index="3" data-se="swipe">
+                        <span class="choice-num">3</span>
+                        <span class="choice-text"></span>
+                    </button>
+                </div>
+
+                <button id="submit-btn" class="btn-pink">
+                    <img id="submit-btn-img" src="./img/quiz/q_answerbtn.png" alt="答え合わせ">
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

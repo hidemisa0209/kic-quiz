@@ -1,0 +1,1651 @@
+@use "sass:color";
+
+
+@font-face {
+  font-family: "PixelMplus10";
+  src: url("../fonts/PixelMplus10-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+/* 共通 - ベース */
+$color-white: #fff;
+$color-gray: #C0CAF8;
+$color-pink: #F798C0;
+$color-pink-lite: #FEEAF3;
+$color-pink-dark: #ff5ab2;
+$color-yellow: #FFFA86;
+$color-yellow-lite: #FFFCA8;
+$color-yellow-dark: #ffde92;
+$color-purple-dark: #5D73E2;
+$color-purple-lite: #8798E8;
+
+$pattern-yellow-dot: radial-gradient(#FFFCA8 6px, transparent 6px), radial-gradient(#FFFCA8 6px, $color-yellow 6px);
+$pattern-pink-note: repeating-linear-gradient(to bottom,
+    transparent 0px,
+    transparent 27px,
+    #FEEAF3 28px,
+    transparent 29px),
+  repeating-linear-gradient(to right,
+    transparent 0px,
+    transparent 27px,
+    #FEEAF3 28px,
+    transparent 29px),
+  linear-gradient(#FFFFFF, #FFFFFF);
+
+
+$breakpoint-tb-pc: 568px;
+
+@mixin tb-pc {
+  @if & {
+    @media (min-width: $breakpoint-tb-pc) {
+      @content;
+    }
+
+    html.is-tb-pc & {
+      @content;
+    }
+  }
+
+  @else {
+    @media (min-width: $breakpoint-tb-pc) {
+      @content;
+    }
+  }
+}
+
+html {
+  --font-size-title: 32px;
+  --font-size-base: 12px;
+  --font-size-sub: 8px;
+
+  @media (min-width: $breakpoint-tb-pc) {
+    --font-size-title: 38px;
+    --font-size-base: 18px;
+    --font-size-sub: 10px;
+  }
+
+  &.is-tb-pc {
+    --font-size-title: 38px;
+    --font-size-base: 18px;
+    --font-size-sub: 10px;
+  }
+}
+
+$font-size-title: var(--font-size-title);
+$font-size-base: var(--font-size-base);
+$font-size-sub: var(--font-size-sub);
+
+
+$font-base: "Zen Maru Gothic", sans-serif;
+$font-dot: "PixelMplus10", sans-serif;
+
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  font-family: $font-base;
+  font-size: $font-size-base;
+  font-weight: 500;
+}
+
+.game-screen {
+  width: 100%;
+  height: 100%;
+}
+
+.inner {
+  padding: 20px 0px;
+}
+
+.result-comment {
+  white-space: pre-line;
+}
+
+
+
+
+
+/* 共通 - コンポーネントボタン（ピンク/ブルー） */
+.btn-pink,
+.btn-blue {
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  width: fit-content;
+  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  img {
+    display: block;
+    width: 100%;
+    max-width: 280px;
+    aspect-ratio: 6010 / 1336;
+    pointer-events: none;
+
+    @include tb-pc {
+      max-width: 260px;
+    }
+  }
+
+  &:hover {
+    transform: scale(1.04);
+  }
+
+  &:active {
+    transform: scale(1.12);
+  }
+}
+
+
+
+
+
+// --------------- //
+// --- 本体画面 --- //
+// --------------- //
+
+
+
+
+
+/* 本体画面 - ベース/SPサイズ */
+.console-wrapper {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.console-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: $color-yellow;
+  background-image: $pattern-yellow-dot;
+  background-size: 60px 60px;
+  background-position: 0px 0px, 30px 30px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/frame_sp.png") no-repeat center center / 100% 100%;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: 4.2%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 320px;
+    aspect-ratio: 480 / 200;
+    background: url("../img/frame_sp_btn.png") no-repeat center center / contain;
+    z-index: 12;
+    pointer-events: none;
+  }
+}
+
+.screen-window {
+  position: absolute;
+  top: 2.8%;
+  left: 5%;
+  width: 90%;
+  height: 73.4%;
+  border-radius: 4px;
+  overflow: hidden;
+  z-index: 5;
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../img/bg_deco.png") no-repeat center center / cover;
+    z-index: -1;
+    pointer-events: none;
+  }
+}
+
+
+
+/* 本体画面 - レスポンシブ（TB/PC） */
+@include tb-pc {
+  body {
+    background-color: $color-yellow;
+    background-image: $pattern-yellow-dot;
+    background-size: 60px 60px;
+    background-position: 0px 0px, 30px 30px;
+  }
+
+  .console-body {
+    height: 92vh;
+    max-height: 820px;
+    aspect-ratio: 820 / 896;
+    width: auto;
+    border-radius: 20%;
+    filter: drop-shadow(0 16px 28px rgba(45, 55, 110, 0.25));
+
+    &::before {
+      background: url("../img/frame_pctb.png") no-repeat center center / contain;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .screen-window {
+    top: 8.2%;
+    left: 9.8%;
+    width: 80.4%;
+    height: 66.4%;
+    z-index: 5;
+  }
+
+  .bgm-toggle {
+    top: 12px;
+    right: 16px;
+  }
+}
+
+
+
+/* 本体画面 - BGMボタン */
+.bgm-toggle {
+  position: absolute;
+  top: 4.6%;
+  right: 7.8%;
+  padding: 0px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  cursor: pointer;
+  background: transparent;
+  z-index: 20;
+  transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: scale(1.04);
+  }
+
+  &:active {
+    transform: scale(0.92);
+  }
+
+  @include tb-pc {
+    top: 10.6%;
+    right: 13.2%;
+    width: 52px;
+    height: 52px;
+  }
+}
+
+
+
+
+
+// --------------- //
+// --- 待機画面 --- //
+// --------------- //
+
+
+
+
+
+/* 待機画面 - ロゴ */
+@keyframes logo-anime {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-4.8px);
+  }
+}
+
+#title-page {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 40px;
+
+    @include tb-pc {
+      gap: 14px;
+    }
+  }
+
+  h1 {
+    animation: logo-anime 3.2s ease-in-out infinite;
+
+    img {
+      width: 100%;
+      max-width: 240px;
+    }
+  }
+}
+
+
+
+/* 待機画面 - ニックネーム入力 */
+.t-deco-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.input-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px;
+  padding-bottom: 20px;
+  background: $pattern-pink-note;
+  border: 2px solid $color-purple-dark;
+  border-left: none;
+  border-right: none;
+
+  @include tb-pc() {
+    padding-bottom: 0px;
+  }
+
+  &::before {
+    position: absolute;
+    content: "";
+    inset: 0;
+    background-color: $color-purple-lite;
+    border: 2px solid $color-purple-dark;
+    transform: rotate(2.4deg);
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  // タイトル
+  .label-box {
+    position: relative;
+    z-index: 1;
+
+    label {
+      color: $color-purple-dark;
+      font-size: calc(#{$font-size-title} - 16px);
+
+      @include tb-pc {
+        font-size: calc(#{$font-size-title} - 20px);
+      }
+    }
+
+    &::before {
+      position: absolute;
+      content: "";
+      bottom: 0px;
+      left: 0px;
+      width: 100%;
+      height: 40%;
+      background-color: $color-yellow;
+      z-index: -1;
+      pointer-events: none;
+    }
+  }
+
+  // 名前入力
+  .input-box {
+    position: relative;
+    width: 100%;
+    max-width: 580px;
+    aspect-ratio: 5916 / 3226;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url("../img/title/t_stickernote_sp.png") center / contain no-repeat;
+    margin-top: -30px;
+    margin-bottom: -32px;
+
+    @include tb-pc {
+      background: url("../img/title/t_stickernote_pctb.png") center / contain no-repeat;
+      aspect-ratio: 5000 / 1680;
+      width: calc(100% + 180px);
+      max-width: none;
+      margin-top: -54px;
+      margin-bottom: -38px;
+    }
+
+
+    input {
+      width: 78%;
+      margin-left: 8%;
+      color: $color-purple-dark;
+      font-size: calc(#{$font-size-base} + 4px);
+      border: none;
+      background: transparent;
+      text-align: left;
+      outline: none;
+
+      &::placeholder {
+        color: $color-purple-lite;
+        font-family: $font-base;
+        font-weight: 500;
+        opacity: 1;
+      }
+
+      @include tb-pc {
+        font-size: calc(#{$font-size-base} - 2px);
+        width: 56%;
+        margin-left: 5.2%;
+      }
+
+      &:-webkit-autofill,
+      &:-webkit-autofill:hover,
+      &:-webkit-autofill:focus,
+      &:-webkit-autofill:active {
+        -webkit-text-fill-color: $color-purple-dark !important;
+        -webkit-box-shadow: 0 0 0px 1000px transparent inset !important;
+        transition: background-color 9999s ease-in-out 0s;
+        font-weight: 500 !important;
+        font-family: inherit !important;
+      }
+    }
+  }
+}
+
+
+
+/* 待機画面 - デコレーション */
+.t-deco-wrapper {
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: "";
+    position: absolute;
+    top: 10%;
+    transform: translateY(-50%);
+    right: -10%;
+    width: 100%;
+    max-width: 100px;
+    aspect-ratio: 3660 / 6050;
+    z-index: 2;
+    pointer-events: none;
+    background: url("../img/title/t_deco_right.png") center / contain no-repeat;
+
+    @include tb-pc {
+      top: 42%;
+      right: -8%;
+      max-width: 140px;
+    }
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    bottom: -12%;
+    left: -16%;
+    width: 100%;
+    max-width: 90px;
+    aspect-ratio: 3660 / 4128;
+    z-index: 2;
+    pointer-events: none;
+    background: url("../img/title/t_deco_left.png") center / contain no-repeat;
+
+    @include tb-pc {
+      bottom: -28%;
+      left: -12%;
+      max-width: 110px;
+    }
+  }
+}
+
+
+
+
+
+// --------------- //
+// --- 選択画面 --- //
+// --------------- //
+
+
+
+
+
+/* 選択画面 - ロゴ */
+#select-page {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    padding: 20px;
+    gap: 16px;
+
+    @include tb-pc {
+      padding: 20px;
+      gap: 20px;
+    }
+  }
+
+  h1 {
+    img {
+      width: 100%;
+      max-width: 220px;
+
+      @include tb-pc {
+        max-width: 260px;
+      }
+    }
+  }
+}
+
+
+
+/* 選択画面 - コンテンツ */
+.carousel-container {
+  width: 100%;
+  max-width: 560px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+
+  @include tb-pc {
+    max-width: 400px;
+    grid-template-columns: 1.15fr 0.85fr;
+    grid-template-rows: auto auto;
+    column-gap: 16px;
+    row-gap: 14px;
+    margin-top: -10px;
+  }
+}
+
+
+
+/* 選択画面 - 名前 */
+.speech-area {
+  position: relative;
+  z-index: 5;
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin-top: -80px;
+
+  @include tb-pc {
+    order: initial;
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    gap: 6px;
+    margin-top: 0px;
+  }
+
+  .teacher-name {
+    display: inline-block;
+    color: $color-purple-dark;
+    font-weight: 500;
+    font-size: calc(#{$font-size-base} + 6px);
+    letter-spacing: 0.06em;
+    line-height: 1.2;
+    transform: rotate(-2deg);
+    padding: 2px 6px;
+    margin-bottom: -10px;
+    z-index: 2;
+
+    text-shadow:
+      -3.2px -3.2px 0 $color-white,
+      0px -3.2px 0 $color-white,
+      3.2px -3.2px 0 $color-white,
+      -3.2px 0px 0 $color-white,
+      3.2px 0px 0 $color-white,
+      -3.2px 3.2px 0 $color-white,
+      0px 3.2px 0 $color-white,
+      3.2px 3.2px 0 $color-white,
+      -2px -3.2px 0 $color-white,
+      2px -3.2px 0 $color-white,
+      -2px 3.2px 0 $color-white,
+      2px 3.2px 0 $color-white,
+      -3.2px -2px 0 $color-white,
+      3.2px -2px 0 $color-white,
+      -3.2px 2px 0 $color-white,
+      3.2px 2px 0 $color-white;
+
+    filter:
+      drop-shadow(1.4px 0 0 $color-purple-dark) drop-shadow(-1.4px 0 0 $color-purple-dark) drop-shadow(0 1.4px 0 $color-purple-dark) drop-shadow(0 -1.4px 0 $color-purple-dark) drop-shadow(2px 3.2px 0 $color-purple-dark);
+
+    @include tb-pc {
+      font-size: calc(#{$font-size-base} + 4px);
+    }
+  }
+
+
+
+  /* 選択画面 - 一言（吹き出し） */
+  .bubble {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 2330 / 1100;
+    padding: 34px 20px 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: url("../img/select/s_bubble.png") center / contain no-repeat;
+    color: $color-purple-dark;
+    font-size: calc(#{$font-size-base} + 2px);
+    line-height: 1.4;
+    margin-top: -40px;
+
+    @include tb-pc {
+      aspect-ratio: 2100 / 700;
+      padding: 12px 36px 14px 18px;
+      background: url("../img/select/s_bubble_pctb.png") center / contain no-repeat;
+      font-size: calc(#{$font-size-base} - 4px);
+      line-height: 1.5;
+      margin-top: -12px;
+    }
+  }
+}
+
+
+
+/* 選択画面 - ミニボタン */
+.selector-bar {
+  order: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: -20px;
+
+  @include tb-pc {
+    order: initial;
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    justify-content: flex-start;
+    margin-top: 0px;
+    gap: 4px;
+  }
+
+
+
+  .arrow-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 28px;
+    height: 28px;
+    padding: 0px;
+    border-radius: 50%;
+    border: none;
+    background-color: $color-purple-dark;
+    color: $color-white;
+    cursor: pointer;
+    transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    img {
+      display: block;
+      width: 100%;
+      max-width: 10px;
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+  }
+
+  #prev-btn img {
+    transform: rotate(180deg) translateX(1px);
+  }
+
+
+  .thumbs-viewport {
+    width: calc(48px * 3 + 10px * 2 + 16px); // 3枚＋gap2つ＋拡大分余白
+    padding: 6px;
+    overflow: hidden;
+
+    @include tb-pc {
+      width: calc(56px * 3 + 10px * 2 + 20px);
+      padding: 10px;
+    }
+  }
+
+  .thumbs-track {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 10px;
+    will-change: transform;
+  }
+
+  .thumb-item {
+    position: relative;
+    flex-shrink: 0;
+    width: 48px;
+    height: 62px;
+    padding: 2.8px;
+    padding-bottom: 8px;
+    background-color: $color-white;
+    border: 1.6px solid $color-purple-dark;
+    border-radius: 2px;
+    cursor: pointer;
+    box-shadow: 0 2px 0 rgba($color-purple-dark, 0.25);
+    opacity: 0.8;
+    transform: scale(0.95);
+    transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    @include tb-pc {
+      width: 56px;
+      height: 72px;
+      padding: 4px;
+      padding-bottom: 10px;
+    }
+
+    .thumb-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background-color: $color-purple-lite;
+      border: 1.5px solid $color-purple-dark;
+      overflow: hidden;
+    }
+
+    &.is-resetting {
+      transition: none !important;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scale(1.1);
+      object-fit: cover;
+      object-position: top center;
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    &.is-active {
+      opacity: 1;
+      transform: scale(1.16);
+    }
+
+
+
+    // ミニボタン - 背景調整（各先生）
+    &[data-teacher="sugahara"] .thumb-frame {
+      background-color: $color-purple-lite;
+    }
+
+    &[data-teacher="gion"] .thumb-frame {
+      background-color: $color-pink;
+    }
+
+    &[data-teacher="okamura"] .thumb-frame {
+      background-color: $color-yellow-dark;
+    }
+  }
+}
+
+
+
+/* 選択画面 - 選択中の先生 */
+.polaroid-card {
+  order: 1;
+  width: 210px;
+  justify-self: center;
+  margin-top: -10px;
+
+  @include tb-pc {
+    order: initial;
+    grid-column: 2 / 3;
+    grid-row: 1 / 3;
+    width: 180px;
+    margin: 0 0 0 auto;
+    justify-self: flex-start;
+    margin-top: -10px;
+  }
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+  }
+}
+
+
+
+/* 選択画面 - ボタン/プレイ */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: -4px;
+
+  #decide-btn img {
+    max-width: 280px;
+
+    @include tb-pc {
+      max-width: 260px;
+    }
+  }
+
+  #back-btn img {
+    max-width: 240px;
+
+    @include tb-pc {
+      max-width: 210px;
+    }
+  }
+
+  @include tb-pc {
+    gap: 2px;
+    margin-top: 0px;
+  }
+}
+
+
+
+
+
+
+// ---------------- //
+// --- クイズ画面 --- //
+// ---------------- //
+
+
+
+
+
+/* クイズ画面 - コンテンツ */
+#quiz-page {
+  .inner {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.quiz-maincontents {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+
+  @include tb-pc {
+    gap: 6px;
+  }
+}
+
+
+
+/* クイズ画面 - ヘッダー */
+.quiz-header {
+  position: static;
+  width: 100%;
+
+  @include tb-pc {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 20;
+  }
+}
+
+
+
+/* クイズ画面 - 進行バー */
+.progress-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 220px;
+  margin: 0 auto;
+
+  @include tb-pc {
+    position: absolute;
+    top: 9.2%;
+    left: 4%;
+    width: 120px;
+    max-width: 120px;
+    margin: 0px;
+  }
+
+  // 進行バー - 一本線
+  &::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 4px;
+    right: 4px;
+    height: 2px;
+    background-color: $color-purple-dark;
+    transform: translateY(-50%);
+    z-index: 0;
+
+    @include tb-pc {
+      left: 2px;
+      right: 2px;
+      height: 1.5px;
+    }
+  }
+
+  .dot {
+    position: relative;
+    z-index: 1;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: $color-white;
+    border: 1.8px solid $color-purple-dark;
+    transition: background-color 0.25s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    @include tb-pc {
+      width: 8px;
+      height: 8px;
+      border-width: 1.4px;
+    }
+
+    &.is-passed {
+      background-color: $color-purple-dark;
+    }
+
+    &.is-current {
+      transform: scale(1.18);
+    }
+  }
+}
+
+
+
+/* クイズ画面 - 画像（現在の問題数バッジ） */
+.q-badge {
+  position: absolute;
+  top: 10%;
+  left: -14px;
+  display: block;
+  width: 130px;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 20;
+
+  @include tb-pc {
+    top: calc(10% + 14px);
+    width: 160px;
+  }
+}
+
+
+
+/* クイズ画面 - モーダルボタン */
+.top-right-btns {
+  position: absolute;
+  top: 10.4%;
+  right: 3.2%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: auto;
+  z-index: 20;
+
+  @include tb-pc {
+    top: 16%;
+    right: 5.2%;
+    gap: 2px;
+  }
+
+  .circle-btn {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    @include tb-pc {
+      width: 44px;
+      height: 44px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none;
+    }
+
+    &:hover {
+      transform: scale(1.04);
+    }
+
+    &:active {
+      transform: scale(0.92);
+    }
+  }
+}
+
+
+
+/* クイズ画面 - モーダル */
+.hidden {
+  display: none !important;
+}
+
+.modal {
+  position: fixed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inset: 0;
+  padding: 16px;
+  background-color: rgba($color-purple-dark, 0.55);
+  z-index: 100;
+}
+
+.modal-content {
+  width: 100%;
+  max-width: 340px;
+  background-color: $color-white;
+  border: 2px solid $color-purple-dark;
+  border-radius: 4px;
+
+  @include tb-pc {
+    max-width: 380px;
+  }
+}
+
+// ヘッダーデコ
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 6px 4px 10px;
+  background: linear-gradient(90deg, $color-purple-dark 0%, $color-purple-lite 100%);
+  border-bottom: 2px solid $color-purple-dark;
+
+  .modal-title {
+    color: $color-white;
+    font-family: $font-dot;
+    font-size: calc(#{$font-size-base} + 1.2px);
+    letter-spacing: 0.08em;
+    line-height: 1;
+  }
+}
+
+.modal-deco {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+
+  span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    background-color: $color-white;
+    border-radius: 50px;
+    color: $color-purple-dark;
+    font-family: $font-dot;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1;
+    border: 1.6px solid $color-purple-dark;
+    user-select: none;
+  }
+}
+
+// ウィンドウ内
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 22px 18px 20px;
+  gap: 16px;
+
+  p {
+    color: $color-purple-dark;
+    font-size: calc(#{$font-size-base} + 6px);
+    font-weight: 500;
+    line-height: 1.4;
+    white-space: pre-line;
+
+    @include tb-pc {
+      font-size: calc(#{$font-size-base} + 2px);
+    }
+  }
+
+  button img {
+    max-width: 146px;
+    aspect-ratio: 5116 / 1336;
+
+    @include tb-pc {
+      max-width: 160px;
+    }
+  }
+}
+
+// ボタン
+.modal-btns {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 100%;
+
+  button {
+    flex: 1;
+    max-width: 160px;
+
+    img {
+      width: 100%;
+      max-width: none;
+    }
+  }
+}
+
+
+
+
+/* クイズ画面 - 立ち絵等 */
+.quiz-stage {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+
+  // 先生の立ち絵
+  .character-area {
+    position: relative;
+    z-index: -1;
+    width: 240px;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+
+    @include tb-pc {
+      width: 228px;
+      margin-top: -16px;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+
+      &[data-teacher="gion"] {
+        margin-left: -20px;
+      }
+    }
+  }
+
+  // セリフ枠
+  .message-box {
+    position: relative;
+    z-index: 2;
+    width: 90%;
+    margin-top: -140px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    @include tb-pc {
+      margin-top: -210px;
+    }
+
+    .name-tag {
+      position: relative;
+      z-index: 3;
+      display: inline-block;
+      padding: 6px 20px;
+      margin-left: 8px;
+      margin-bottom: -10px;
+
+      white-space: nowrap;
+      background: url("../img/quiz/q_name.png") center / 100% 100% no-repeat;
+
+      color: $color-white;
+      font-weight: 500;
+      font-size: calc(#{$font-size-base} + 4px);
+      line-height: 1.2;
+      transform: rotate(-2deg);
+
+      @include tb-pc {
+        font-size: calc(#{$font-size-base} - 1px);
+      }
+    }
+
+    .dialogue {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 96px;
+      padding: 16px 14px 14px;
+      background: $pattern-pink-note;
+      color: $color-purple-dark;
+      border: 2px solid $color-purple-dark;
+      font-size: calc(#{$font-size-base} + 3.2px);
+      line-height: 1.45;
+      text-align: left;
+
+      @include tb-pc {
+        height: 84px;
+        padding: 20px 22px 16px;
+        font-size: calc(#{$font-size-base} - 2px);
+      }
+
+      #typewriter-text {
+        white-space: pre-line;
+      }
+
+      // 末尾のアイコン
+      .bounce-cursor {
+        display: inline-block;
+        width: 20px;
+        height: auto;
+        vertical-align: middle;
+      }
+    }
+  }
+
+  // 選択肢が2行になった時の処理
+  &.is-multiline {
+    .message-box {
+      margin-top: -180px;
+
+      @include tb-pc {
+        margin-top: -220px;
+      }
+    }
+  }
+}
+
+
+
+/* クイズ画面 - 選択肢/アニメ */
+@keyframes correct-blink {
+
+  0%,
+  100% {
+    background-color: $color-purple-dark;
+    border-bottom-color: $color-purple-lite;
+  }
+
+  50% {
+    background-color: $color-yellow-dark;
+    border-bottom-color: $color-yellow-dark;
+  }
+}
+
+@keyframes correct-blink-pop {
+
+  0%,
+  100% {
+    background-color: $color-purple-dark;
+    border-bottom-color: $color-purple-lite;
+    color: $color-white;
+  }
+
+  50% {
+    background-color: $color-yellow;
+    border-bottom-color: $color-yellow;
+    color: $color-purple-dark;
+  }
+}
+
+@keyframes correct-num-blink {
+
+  0%,
+  100% {
+    background-color: $color-white;
+    color: $color-purple-dark;
+  }
+
+  50% {
+    background-color: $color-purple-dark;
+    color: $color-yellow;
+  }
+}
+
+
+
+/* クイズ画面 - 選択肢 */
+.choices-area {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: $color-purple-dark;
+
+  .choice-arrow {
+    position: absolute;
+    left: 16px;
+    top: 0px;
+    width: 22px;
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+    z-index: 5;
+
+    @include tb-pc {
+      width: 28px;
+      left: 20px;
+    }
+  }
+
+  .choice-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-align: start;
+    padding-block: 6px;
+    padding-inline: 28px;
+    background-color: $color-purple-dark;
+    color: $color-white;
+    border: none;
+    cursor: pointer;
+    border-bottom: 1.6px solid $color-purple-lite;
+    transition: background-color 0.2s ease, padding-left 0.22s ease-out;
+
+    // 白丸の数字
+    .choice-num {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 17.6px;
+      height: 17.6px;
+      border-radius: 50%;
+      background-color: $color-white;
+      color: $color-purple-dark;
+      font-weight: 800;
+      font-size: calc(#{$font-size-base} + 1.2px);
+      line-height: 1;
+      transition: color 0.2s ease, transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+      @include tb-pc {
+        width: 18px;
+        height: 18px;
+        font-size: calc(#{$font-size-base} - 4px);
+        font-weight: 700;
+      }
+    }
+
+    .choice-text {
+      color: $color-white;
+      font-size: calc(#{$font-size-base} + 6px);
+
+      @include tb-pc {
+        font-size: calc(#{$font-size-base} + 1.2px);
+      }
+    }
+
+    @include tb-pc {
+      padding-block: 4px;
+    }
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:has(+ .selected) {
+      border-bottom-color: transparent;
+    }
+
+    &.selected {
+      padding-left: 46px;
+      background-color: $color-pink-dark;
+      border-bottom-color: $color-pink-dark;
+
+      @include tb-pc {
+        padding-left: 60px;
+      }
+
+      .choice-num {
+        color: $color-pink-dark;
+      }
+    }
+  }
+}
+
+.choice-btn.is-correct-blink {
+  animation: correct-blink-pop 0.6s ease-in-out 3;
+
+  background-color: $color-purple-dark;
+
+  .choice-text {
+    color: inherit;
+  }
+
+  .choice-num {
+    animation: correct-num-blink 0.6s ease-in-out 3;
+  }
+}
+
+
+
+/* クイズ画面 - ボタン/アンサー等 */
+#submit-btn {
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+}
+
+
+
+
+
+// ---------------- //
+// ---- 結果画面 --- //
+// ---------------- //
+
+
+
+
+
+/* 結果画面 - コンテンツ */
+#result-page {
+  .inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    height: 100%;
+    padding: 20px;
+
+    @include tb-pc {
+      gap: 16px;
+    }
+  }
+}
+
+
+
+/* 結果画面 - タイトル */
+.result-score-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  p {
+    color: $color-purple-dark;
+    font-size: calc(#{$font-size-base} + 6px);
+    font-weight: 500;
+
+    @include tb-pc {
+      font-size: calc(#{$font-size-base} + 2px);
+    }
+  }
+
+  h1 {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    color: $color-pink-dark;
+    margin-top: -2px;
+
+    filter:
+      drop-shadow(1.5px 0 0 $color-purple-dark) drop-shadow(-1.5px 0 0 $color-purple-dark) drop-shadow(0 1.5px 0 $color-purple-dark) drop-shadow(0 -1.5px 0 $color-purple-dark) drop-shadow(2px 3.5px 0 $color-purple-dark);
+
+    @include tb-pc {
+      margin-top: -6px;
+    }
+  }
+
+  .score-total {
+    font-size: calc(#{$font-size-base} + 10px);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+
+    // 白フチ
+    text-shadow:
+      -3.2px -3.2px 0 $color-white,
+      0px -3.2px 0 $color-white,
+      3.2px -3.2px 0 $color-white,
+      -3.2px 0px 0 $color-white,
+      3.2px 0px 0 $color-white,
+      -3.2px 3.2px 0 $color-white,
+      0px 3.2px 0 $color-white,
+      3.2px 3.2px 0 $color-white,
+      -2px -3.2px 0 $color-white,
+      2px -3.2px 0 $color-white,
+      -2px 3.2px 0 $color-white,
+      2px 3.2px 0 $color-white,
+      -3.2px -2px 0 $color-white,
+      3.2px -2px 0 $color-white,
+      -3.2px 2px 0 $color-white,
+      3.2px 2px 0 $color-white;
+  }
+
+  .score-result {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    color: $color-pink-dark;
+    font-family: $font-dot;
+    font-size: calc(#{$font-size-title} - 2px);
+    letter-spacing: 0.04em;
+
+    // 白フチ
+    text-shadow:
+      -4px -4px 0 $color-white,
+      0px -4px 0 $color-white,
+      4px -4px 0 $color-white,
+      -4px 0px 0 $color-white,
+      4px 0px 0 $color-white,
+      -4px 4px 0 $color-white,
+      0px 4px 0 $color-white,
+      4px 4px 0 $color-white,
+      -2.5px -4px 0 $color-white,
+      2.5px -4px 0 $color-white,
+      -2.5px 4px 0 $color-white,
+      2.5px 4px 0 $color-white,
+      -4px -2.5px 0 $color-white,
+      4px -2.5px 0 $color-white,
+      -4px 2.5px 0 $color-white,
+      4px 2.5px 0 $color-white;
+
+    .big-num {
+      font-size: calc(#{$font-size-title} + 10px);
+    }
+  }
+}
+
+
+
+/* 結果画面 - 称号まわり */
+.result-rank-area {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: -14px;
+}
+
+.rank-img-area {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+
+  img {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 8590 / 2486;
+    object-fit: contain;
+
+    @include tb-pc {
+      max-width: 380px;
+    }
+  }
+}
+
+.result-comment {
+  color: $color-purple-dark;
+  text-align: center;
+  font-size: calc(#{$font-size-base} + 2px);
+  font-weight: 500;
+
+  @include tb-pc {
+    font-size: calc(#{$font-size-base} - 2px);
+  }
+}

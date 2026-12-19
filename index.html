@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- 本体画面 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>先生3択チャレンジ</title>
+    <link rel="icon" href="./img/icon.png" type="image/png"> <!-- ダミーアイコン -->
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="./js/script.js" defer></script>
+
+    <!-- OGP設定 -->
+    <meta property="og:title" content="先生3択チャレンジ">
+    <meta property="og:description" content="先生たちの3択クイズに挑戦しよう！">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://公開URL/index.html">
+    <meta property="og:image" content="https://公開URL/img/ogp.png">
+    <meta name="twitter:card" content="./img/ogp.png">
+</head>
+
+<body id="game">
+    <!-- フレーム内埋め込み部分 -->
+    <main class="console-wrapper">
+        <div class="console-body">
+            <div class="screen-window">
+                <iframe src="title.html" id="game-frame" title="クイズゲーム画面"></iframe>
+            </div>
+
+            <button type="button" id="bgm-btn" class="bgm-toggle" aria-label="BGMの切り替え" data-se="click">
+                <img id="bgm-icon" src="./img/bgm_on.png" alt="BGM OFF">
+            </button>
+        </div>
+    </main>
+
+
+    <!-- BGM＆効果音 -->
+    <script>
+        window.bgm = new Audio("./audio/PASTIME.mp3");
+        window.bgm.loop = true;
+        window.bgm.volume = 0.24;
+
+        window.SEManager = {
+            volumes: {
+                op: 0.65,      // オープニング効果音
+                click: 1,      // 通常のボタン
+                swipe: 0.8,      // 選択肢移動
+                play: 1,       // ゲームスタート
+                cancel: 0.92,    // キャンセル
+
+                correct: 1,    // 正解！
+                Incorrect: 1,   // 不正解…
+                rank: 1,    // リザルトの称号スタンプ
+            },
+            sounds: {
+                op: new Audio("./audio/se_choice.mp3"),
+                click: new Audio("./audio/se_click.mp3"),
+                swipe: new Audio("./audio/se_swipe.mp3"),
+                play: new Audio("./audio/se_play.wav"),
+                cancel: new Audio("./audio/se_cancel.wav"),
+
+                correct: new Audio("./audio/se_correct.mp3"),
+                Incorrect: new Audio("./audio/se_Incorrect.mp3"),
+                rank: new Audio("./audio/se_rank.mp3")
+            },
+            play(type) {
+                if (type === "none") return;
+                const audio = this.sounds[type];
+                if (!audio) return;
+
+                audio.pause();
+                audio.currentTime = 0;
+                audio.volume = this.volumes[type] !== undefined ? this.volumes[type] : 0.5;
+                audio.play().catch(() => { });
+            }
+        };
+
+
+        const frame = document.getElementById("game-frame");
+        const bgmBtn = document.getElementById("bgm-btn");
+        const bgmIcon = document.getElementById("bgm-icon");
+
+        const IMG_BGM_ON = "img/bgm_on.png";
+        const IMG_BGM_OFF = "img/bgm_off.png";
+
+        let isStarted = false;
+
+        const startBgm = () => {
+            if (isStarted) return;
+            window.bgm.play().then(() => { isStarted = true; }).catch(() => { });
+        };
+
+        window.addEventListener("pointerdown", startBgm);
+        frame.addEventListener("load", () => {
+            try {
+                frame.contentWindow.addEventListener("pointerdown", startBgm);
+            } catch (e) { }
+        });
+
+        bgmBtn.addEventListener("click", () => {
+            window.SEManager.play(bgmBtn.dataset.se || "click");
+
+            window.bgm.muted = !window.bgm.muted;
+
+            if (!window.bgm.muted && !isStarted) {
+                startBgm();
+            }
+
+            if (window.bgm.muted) {
+                bgmIcon.src = IMG_BGM_OFF;
+                bgmIcon.alt = "BGM OFF";
+            } else {
+                bgmIcon.src = IMG_BGM_ON;
+                bgmIcon.alt = "BGM ON";
+            }
+        });
+
+
+        const consoleBody = document.querySelector(".console-body");
+
+
+        const updateConsoleScale = () => {
+            if (window.innerWidth >= 568) {
+                // 基準サイズ（高さ820px × 横幅約750px）に対して、画面の94%まで広がる倍率を計算
+                const scaleH = (window.innerHeight * 0.94) / 820;
+                const scaleW = (window.innerWidth * 0.94) / 750;
+                const scale = Math.max(1, Math.min(scaleH, scaleW));
+
+                consoleBody.style.transform = `scale(${scale})`;
+            } else {
+                consoleBody.style.transform = "";
+            }
+        };
+
+        window.addEventListener("resize", updateConsoleScale);
+        updateConsoleScale();
+    </script>
+</body>
+
+</html>

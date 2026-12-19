@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- 中身 - 待機画面 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIC Teacher's Memory Quiz</title>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="./js/script.js" defer></script>
+</head>
+
+<body id="title-page">
+    <div class="game-screen" id="title-screen">
+        <div class="inner">
+            <h1 class="logo js-title-logo">
+                <img src="./img/logo.png" alt="タイトルロゴ">
+            </h1>
+
+            <div class="t-deco-wrapper">
+                <div class="input-area js-title-item">
+                    <div class="label-box">
+                        <label for="nickname">ニックネームを入力してください</label>
+                    </div>
+                    <div class="input-box">
+                        <input type="text" id="nickname" placeholder="例：神戸 グラ子">
+                    </div>
+                </div>
+            </div>
+
+            <button id="start-btn" class="btn-pink js-title-item" data-se="op">
+                <img src="./img/title/t_playbtn.png" alt="ゲームをプレイする">
+            </button>
+        </div>
+    </div>
+</body>
+
+</html>

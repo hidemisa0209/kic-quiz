@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- 中身 - 結果画面 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIC Teacher's Memory Quiz</title>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="./js/script.js" defer></script>
+    <script src="./js/result.js" defer></script>
+</head>
+
+<body id="result-page">
+    <div class="game-screen result-screen">
+        <div class="inner">
+            <div class="result-score-area">
+                <p id="user-label" class="user-label js-result-item">名無しの学生さんは…</p>
+                <h1 class="score-text js-result-item">
+                    <span class="score-total"><span id="total-count">10</span>問中</span>
+                    <span class="score-result"><span id="score-count" class="big-num">0</span>問正解!!</span>
+                </h1>
+            </div>
+
+
+            <div class="result-rank-area">
+                <div class="rank-img-area">
+                    <img id="rank-img" src="" alt="称号">
+                </div>
+                <p id="result-comment" class="result-comment js-result-item"></p>
+            </div>
+
+
+            <div class="action-buttons js-result-item">
+                <button id="post-btn" class="btn-blue">
+                    <img src="./img/result/r_tweetbtn.png" alt="結果をポストする">
+                </button>
+
+                <button id="retry-btn" class="btn-pink">
+                    <img src="./img/result/r_retrybtn.png" alt="もう一度プレイする">
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

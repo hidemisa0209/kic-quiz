@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<!-- 中身 - 選択画面 -->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KIC Teacher's Memory Quiz</title>
+
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@300;400;500;700;900&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+    <script src="./js/script.js" defer></script>
+    <script src="./js/select.js" defer></script>
+</head>
+
+<body id="select-page">
+    <div class="game-screen">
+        <div class="inner">
+            <h1>
+                <img src="./img/select/s_title.png" alt="挑戦する先生を選んでね">
+            </h1>
+
+
+            <div class="carousel-container">
+                <div class="speech-area">
+                    <p id="name-center" class="teacher-name">菅原 弘貴</p>
+                    <div id="speech-bubble" class="bubble">一言コメント</div>
+                </div>
+
+
+                <div class="selector-bar">
+                    <button id="prev-btn" class="arrow-btn" aria-label="前の先生" data-se="swipe">
+                        <img src="./img/arrow_white.svg" alt="左矢印">
+                    </button>
+
+                    <!-- ★表示窓（3枚分の幅で左右のはみ出しを隠す） -->
+                    <div class="thumbs-viewport">
+                        <div class="thumbs-track" id="thumbs-track"></div>
+                    </div>
+
+                    <button id="next-btn" class="arrow-btn" aria-label="次の先生" data-se="swipe">
+                        <img src="./img/arrow_white.svg" alt="右矢印">
+                    </button>
+                </div>
+
+                
+                <div id="card-center" class="polaroid-card">
+                    <img id="img-center" src="" alt="選択中の先生">
+                </div>
+            </div>
+
+
+            <div class="action-buttons">
+                <button id="decide-btn" class="btn-pink" data-se="play">
+                    <img src="./img/select/s_playbtn.png" alt="この先生を攻略する">
+                </button>
+
+                <button id="back-btn" class="btn-blue" data-se="cancel">
+                    <img src="./img/select/s_backbtn.png" alt="タイトルへもどる">
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
