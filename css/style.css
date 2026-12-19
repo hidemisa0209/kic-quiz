@@ -1186,6 +1186,14 @@ html.is-tb-pc .modal-body button img {
   justify-content: flex-end;
   margin-top: -40px;
 }
+@media (min-width: 568px) {
+  .quiz-stage {
+    margin-top: 0px;
+  }
+}
+html.is-tb-pc .quiz-stage {
+  margin-top: 0px;
+}
 .quiz-stage .character-area {
   position: relative;
   z-index: -1;
