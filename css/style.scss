@@ -1217,6 +1217,10 @@ body {
   justify-content: flex-end;
   margin-top: -40px;
 
+  @include tb-pc(){
+    margin-top: 0px;
+  }
+
   // 先生の立ち絵
   .character-area {
     position: relative;
