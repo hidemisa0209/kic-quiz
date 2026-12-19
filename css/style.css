@@ -755,7 +755,7 @@ html.is-tb-pc .selector-bar .thumb-item {
 /* 選択画面 - 選択中の先生 */
 .polaroid-card {
   order: 1;
-  width: 210px;
+  width: 160px;
   justify-self: center;
   margin-top: -10px;
 }
@@ -793,11 +793,11 @@ html.is-tb-pc .polaroid-card {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  margin-top: -4px;
+  gap: 2px;
+  margin-top: -8px;
 }
 .action-buttons #decide-btn img {
-  max-width: 280px;
+  max-width: 270px;
 }
 @media (min-width: 568px) {
   .action-buttons #decide-btn img {
@@ -807,8 +807,19 @@ html.is-tb-pc .polaroid-card {
 html.is-tb-pc .action-buttons #decide-btn img {
   max-width: 260px;
 }
+.action-buttons #back-btn {
+  margin-top: -4px;
+}
+@media (min-width: 568px) {
+  .action-buttons #back-btn {
+    margin-top: 0px;
+  }
+}
+html.is-tb-pc .action-buttons #back-btn {
+  margin-top: 0px;
+}
 .action-buttons #back-btn img {
-  max-width: 240px;
+  max-width: 230px;
 }
 @media (min-width: 568px) {
   .action-buttons #back-btn img {
@@ -847,10 +858,12 @@ html.is-tb-pc .action-buttons {
 @media (min-width: 568px) {
   .quiz-maincontents {
     gap: 6px;
+    margin-top: 0px;
   }
 }
 html.is-tb-pc .quiz-maincontents {
   gap: 6px;
+  margin-top: 0px;
 }
 
 /* クイズ画面 - ヘッダー */
@@ -1171,11 +1184,12 @@ html.is-tb-pc .modal-body button img {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+  margin-top: -40px;
 }
 .quiz-stage .character-area {
   position: relative;
   z-index: -1;
-  width: 240px;
+  width: 210px;
   display: flex;
   justify-content: center;
   pointer-events: none;
