@@ -88,8 +88,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // ボタン - 結果をポストする（称号名もシェア文面に反映）
     document.getElementById("post-btn").addEventListener("click", () => {
-        const shareText = `${nickname}は【${baseName}先生クイズ】で${total}問中${score}問正解！\n称号：【${rankTitle}】\n${rankData.comment}\n#KIC先生3択チャレンジ`;
-        const shareUrl = "https://公開URL/index.html"; // ここ公開URLにする
+        // ツイート用：苗字だけを取り出す（lastName があれば優先、なければスペースで分割）
+        const shortName = teacher.lastName || baseName.trim().split(/[\s ]+/)[0];
+        const shareRankTitle = `${shortName}${rankSuffix}`;
+
+        const shareText = `${nickname}は【${shortName}先生クイズ】で${total}問中${score}問正解！\n\n称号：【${shareRankTitle}】\n\n${rankData.comment}\n#KIC先生3択チャレンジ`;
+        const shareUrl = "https://hidemisa0209.github.io/kic-quiz/index.html";
 
         const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
         window.open(tweetUrl, "_blank");
