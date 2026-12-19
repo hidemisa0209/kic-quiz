@@ -830,7 +830,7 @@ body {
 /* 選択画面 - 選択中の先生 */
 .polaroid-card {
   order: 1;
-  width: 210px;
+  width: 160px;
   justify-self: center;
   margin-top: -10px;
 
@@ -860,22 +860,30 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  margin-top: -4px;
+  gap: 2px;
+  margin-top: -8px;
 
   #decide-btn img {
-    max-width: 280px;
+    max-width: 270px;
 
     @include tb-pc {
       max-width: 260px;
     }
   }
 
-  #back-btn img {
-    max-width: 240px;
+  #back-btn {
+    margin-top: -4px;
 
     @include tb-pc {
-      max-width: 210px;
+      margin-top: 0px;
+    }
+
+    img {
+      max-width: 230px;
+
+      @include tb-pc {
+        max-width: 210px;
+      }
     }
   }
 
@@ -917,6 +925,7 @@ body {
 
   @include tb-pc {
     gap: 6px;
+    margin-top: 0px;
   }
 }
 
@@ -1206,12 +1215,13 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: flex-end;
+  margin-top: -40px;
 
   // 先生の立ち絵
   .character-area {
     position: relative;
     z-index: -1;
-    width: 240px;
+    width: 210px;
     display: flex;
     justify-content: center;
     pointer-events: none;
