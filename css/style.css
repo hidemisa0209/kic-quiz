@@ -121,7 +121,7 @@ html.is-tb-pc .btn-blue img {
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 320px;
+  max-width: 280px;
   aspect-ratio: 480/200;
   background: url("../img/frame_sp_btn.png") no-repeat center center/contain;
   z-index: 12;
@@ -999,11 +999,11 @@ html.is-tb-pc .q-badge {
 /* クイズ画面 - モーダルボタン */
 .top-right-btns {
   position: absolute;
-  top: 10.4%;
+  top: 11.2%;
   right: 3.2%;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 0px;
   pointer-events: auto;
   z-index: 20;
 }
