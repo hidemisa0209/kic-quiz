@@ -93,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const shareRankTitle = `${shortName}${rankSuffix}`;
 
         const shareText = `${nickname}は【${shortName}先生クイズ】で${total}問中${score}問正解！\n\n称号：【${shareRankTitle}】\n\n${rankData.comment}\n#KIC先生3択チャレンジ`;
-        const shareUrl = "https://hidemisa0209.github.io/kic-quiz/index.html";
+        const shareUrl = "https://hidemisa0209.github.io/kic-quiz/index.html?v=2";
 
         const tweetUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(shareUrl)}`;
         window.open(tweetUrl, "_blank");
