@@ -117,11 +117,11 @@ html.is-tb-pc .btn-blue img {
 .console-body::after {
   content: "";
   position: absolute;
-  bottom: 4.2%;
+  bottom: 2%;
   left: 50%;
   transform: translateX(-50%);
   width: 100%;
-  max-width: 280px;
+  max-width: 220px;
   aspect-ratio: 480/200;
   background: url("../img/frame_sp_btn.png") no-repeat center center/contain;
   z-index: 12;
@@ -130,10 +130,10 @@ html.is-tb-pc .btn-blue img {
 
 .screen-window {
   position: absolute;
-  top: 2.8%;
+  top: 3.2%;
   left: 5%;
   width: 90%;
-  height: 73.4%;
+  height: 80.4%;
   border-radius: 4px;
   overflow: hidden;
   z-index: 5;
@@ -557,7 +557,9 @@ html.is-tb-pc .speech-area {
   padding: 2px 6px;
   margin-bottom: -10px;
   z-index: 2;
-  text-shadow: -3.2px -3.2px 0 #fff, 0px -3.2px 0 #fff, 3.2px -3.2px 0 #fff, -3.2px 0px 0 #fff, 3.2px 0px 0 #fff, -3.2px 3.2px 0 #fff, 0px 3.2px 0 #fff, 3.2px 3.2px 0 #fff, -2px -3.2px 0 #fff, 2px -3.2px 0 #fff, -2px 3.2px 0 #fff, 2px 3.2px 0 #fff, -3.2px -2px 0 #fff, 3.2px -2px 0 #fff, -3.2px 2px 0 #fff, 3.2px 2px 0 #fff;
+  -webkit-text-stroke: 6.4px #fff;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
   filter: drop-shadow(1.4px 0 0 #5D73E2) drop-shadow(-1.4px 0 0 #5D73E2) drop-shadow(0 1.4px 0 #5D73E2) drop-shadow(0 -1.4px 0 #5D73E2) drop-shadow(2px 3.2px 0 #5D73E2);
 }
 @media (min-width: 568px) {
